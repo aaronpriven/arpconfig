@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+while IFS= read -r line; do
+    hex=${line%%[[:space:]]*}
+    printf '%020d\t%s\n' "$((16#$hex))" "$line"
+done |
+sort -n |
+cut -f2-
