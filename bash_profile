@@ -12,6 +12,13 @@ unset promptoff
 
 PATH=/opt/homebrew/bin:$PATH:~/bin:~/arpconfig/bin:~/homebrew/bin/:~/git/actium/bin:~/Applications/MacVim.app/Contents/bin:/Applications/MacVim.app/Contents/bin/:/opt/homebrew/Cellar/perl/5.34.0/bin
 
+PATH="/Users/aaron/perl5/bin${PATH:+:${PATH}}"; export PATH;
+export PERL5LIB=$HOME/git/actium/lib:$HOME/git/List-Flat/lib:$HOME/git/Array-2D-pm/lib:$HOME/git/English-Control/lib:$HOME/git/Array-2D/lib/:$HOME/githook-perltidy/lib:$HOME/ReallyNegative/lib
+PERL5LIB="/Users/aaron/perl5/lib/perl5${PERL5LIB:+:${PERL5LIB}}"; export PERL5LIB;
+PERL_LOCAL_LIB_ROOT="/Users/aaron/perl5${PERL_LOCAL_LIB_ROOT:+:${PERL_LOCAL_LIB_ROOT}}"; export PERL_LOCAL_LIB_ROOT;
+PERL_MB_OPT="--install_base \"/Users/aaron/perl5\""; export PERL_MB_OPT;
+PERL_MM_OPT="INSTALL_BASE=/Users/aaron/perl5"; export PERL_MM_OPT;
+
 if [ -e ~/perl5/perlbrew/etc/bashrc ]; then
     source ~/perl5/perlbrew/etc/bashrc
 fi
@@ -48,7 +55,6 @@ fi
 
 export LDFLAGS=-L/usr/local/opt/openssl/lib
 export CPPFLAGS=-I/usr/local/opt/openssl/include
-export PERL5LIB=$HOME/git/actium/lib:$HOME/git/Perl-Tidy-Sweetened/lib:$HOME/git/List-Flat/lib:$HOME/git/Array-2D-pm/lib:$HOME/git/English-Control/lib:$HOME/git/Array-2D/lib/:$HOME/githook-perltidy/lib:$HOME/ReallyNegative/lib
 export BASH_SILENCE_DEPRECATION_WARNING=1
 
 
