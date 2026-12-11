@@ -48,24 +48,43 @@ sub wanted {
 
     return if @files > 1;
 
+    my $newname;
+
     if ($found) {
         #say "$name @components";
         return if ( none { $name eq $_ } @components );
     }
 
-    say $fullpath;
-    my $temppath = "$grandparentpath/__unnest_temp__$parentname";
-    say "$name @components";
-    say "rename ($fullpath ,  $temppath)";
-
-    my $parent_dsstore = "$parentpath/.DS_Store";
-    if ( -e "$parentpath/.DS_Store" ) {
-        say "unlink $parent_dsstore" or die "Can't unlink $parent_dsstore";
+    if ( $name eq $parentname ) {
+        $newname = $parentname;
     }
-    say "unlink $parentpath";
-    say "rename $temppath , $parentpath";
-    say "";
+    elsif ( $parentname =~ /$name/ ) {
+        $newname = $parentname;
+    }
+    elsif ( $name =~ /$parentname/ ) {
+        $newname = $name;
+    }
+    else {
+        $newname = $parentname . "__$name";
+    }
 
-    #say $fullpath;    #, "\t", $dir;
+    my $newpath = "$grandparentpath/$newname";
+
+    say $fullpath , "\n    ->  $newpath";
+
+    if ($doit) {
+        #die "Doit not implemented yet";
+
+        my $temppath = "$grandparentpath/__unnest_temp__$newname";
+        rename( $fullpath, $temppath ) or die $!;
+
+        my $parent_dsstore = "$parentpath/.DS_Store";
+        if ( -e $parent_dsstore ) {
+            unlink $parent_dsstore or die "Can't unlink $parent_dsstore";
+        }
+        rmdir $parentpath or die $!;
+        rename $temppath, $newpath or die $!;
+
+    }
 
 }
