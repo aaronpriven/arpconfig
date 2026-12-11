@@ -1,5 +1,5 @@
 #!/bin/csh
 
-set myman=`man -W $1`
+set myman=`man -w $1`
 
-groff -man -Tps -fN $myman | gs -q -sPAPERSIZE=letter -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -sOutputFile=- -
+groff -man -Tpdf -fN $myman -w font
